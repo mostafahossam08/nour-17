@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 17th Birthday, Nour ✨</title>
+
+  <!-- Romantic English + Romantic Arabic Fonts (Aref Ruqaa & Amiri) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Local Audio Element + YouTube IFrame Fallback -->
+  <audio id="bg-audio" preload="auto"></audio>
+  <div id="yt-player-host" class="yt-hidden-host" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. SURPRISE ENVELOPE OVERLAY
+       ========================================================= -->
+  <div id="intro-overlay" class="intro-overlay" aria-label="Birthday Surprise">
+    <div class="intro-petals" id="intro-petals"></div>
+    <div class="intro-card">
+      <p class="intro-subtitle-en">You've Got Mail, My Love</p>
+      <h1 class="intro-name">
+        <span class="intro-name-en" data-bind="herNameEn">Nour</span>
+        <span class="intro-name-ar" dir="rtl" data-bind="herNickname">My Angel 🎀</span>
+      </h1>
+      <div class="envelope-wrapper" id="open-surprise-btn" role="button" tabindex="0" aria-label="Open Birthday Gift">
+        <div class="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body"></div>
+          <div class="envelope-letter">
+            <span>17 ✨</span>
+          </div>
+          <div class="wax-seal">♥</div>
+        </div>
+      </div>
+      <button class="open-btn" id="open-surprise-cta">
+        <span>Open Me &amp; Play Music ♫</span>
+        <small class="ar-soft" dir="rtl">افتحي هديتك يا نور</small>
+      </button>
+    </div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Multi-Track Music Player (Online YouTube per section) -->
+  <div class="music-player" id="music-player">
+    <button id="music-prev" class="music-mini-btn" aria-label="Previous Song" title="Previous Song">‹</button>
+    <button id="music-toggle" class="music-btn" aria-label="Toggle Music" title="Play / Pause">
+      <span class="music-icon" id="music-icon">♫</span>
+      <span class="music-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+    </button>
+    <button id="music-next" class="music-mini-btn" aria-label="Next Song" title="Next Song">›</button>
+    <div class="music-meta">
+      <span class="music-title" id="music-title">Birds of a Feather</span>
+      <span class="music-artist" id="music-artist">Billie Eilish</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN CONTENT: PART 1 — SOFT BLUSH PINK & OFF-WHITE (DAY)
+       ========================================================= -->
+  <main id="main-content" class="main-content">
+    <div class="day-realm">
+      <!-- Soft Watercolor Floral Side Borders (inspired by @moment_makerr) -->
+      <div class="floral-border floral-left" aria-hidden="true"></div>
+      <div class="floral-border floral-right" aria-hidden="true"></div>
+
+      <!-- Floating soft petals -->
+      <div class="floating-petals" id="day-petals" aria-hidden="true"></div>
+
+      <!-- Top Navigation -->
+      <header class="top-nav">
+        <div class="brand">
+          <span class="brand-en">Nour &bull; 17</span>
+        </div>
+        <nav class="nav-links">
+          <a href="#tree-section">Heart Tree</a>
+          <a href="#cake-section">Cake</a>
+          <a href="#memories-section">Memories</a>
+          <a href="#reasons-section">Why You</a>
+          <a href="#letter-section">Letter</a>
+          <a href="#wish-section">Wish</a>
+        </nav>
+      </header>
+
+      <!-- HERO SECTION WITH DUAL POLAROID ENVELOPE -->
+      <section class="hero-section" id="hero">
+        <div class="hero-badge reveal">
+          <span>✨ Sweet Seventeen &bull; <span class="ar-inline" dir="rtl">أحلى ١٧ سنة</span> ✨</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          <span class="en-title-main">Happy <span data-bind="age">17</span>th Birthday, <span class="highlight-pink" data-bind="herNameEn">Nour</span></span>
+          <span class="ar-title-sub" dir="rtl">عيد ميلاد سعيد يا <span data-bind="herNameAr">نور</span> عيني</span>
+        </h1>
+
+        <p class="hero-desc reveal">
+          From soft blush skies to starry midnight — this little world was crafted just for you, my angel.
+          <span class="ar-sub" dir="rtl">كل سنة وإنتي أجمل حاجة حصلت في حياتي.. الموقع ده معمول عشانك إنتي بس.</span>
+        </p>
+
+        <!-- Dual Tilted Polaroids Emerging From Envelope -->
+        <div class="hero-polaroid-pocket reveal" id="hero-polaroid-pocket">
+          <div class="pocket-photo pocket-left">
+            <img id="hero-photo-1" src="media/photo-1.jpg" alt="Mostafa and Nour" />
+            <span id="hero-cap-1">My favorite smile</span>
+          </div>
+          <div class="pocket-photo pocket-right">
+            <img id="hero-photo-2" src="media/photo-7.jpg" alt="Mostafa and Nour" />
+            <span id="hero-cap-2">Always us ♥</span>
+          </div>
+          <div class="pocket-badge">I LOVE U ♥</div>
+        </div>
+
+        <a href="#tree-section" class="scroll-hint reveal">
+          <span>Scroll down for your surprises</span>
+          <span class="ar-tiny" dir="rtl">انزلي تحت وشوفي المفاجآت</span>
+          <span class="arrow-down">↓</span>
+        </a>
+      </section>
+
+      <!-- BLOOMING HEART TREE + TYPEWRITER NOTE + LIVE COUNTER (inspired by @alexx.dev) -->
+      <section class="tree-section container" id="tree-section">
+        <div class="tree-card reveal">
+          <div class="tree-text-col">
+            <span class="section-tag">Growing With You</span>
+            <h2 class="section-title-en">My Love For You Grows Every Second</h2>
+            <div class="typewriter-box" id="typewriter-box"></div>
+            <p class="tree-ar-note" dir="rtl" id="tree-ar-note">كل يوم بيعدي وإحنا سوا بحبك أكتر من اليوم اللي قبله 💗</p>
+
+            <div class="counter-mini-title">Time since you became my whole world:</div>
+            <div class="counter-grid" id="counter-grid">
+              <div class="counter-box">
+                <span class="counter-val" id="cnt-days">0</span>
+                <span class="counter-lbl">Days</span>
+              </div>
+              <div class="counter-box">
+                <span class="counter-val" id="cnt-hours">0</span>
+                <span class="counter-lbl">Hours</span>
+              </div>
+              <div class="counter-box">
+                <span class="counter-val" id="cnt-mins">0</span>
+                <span class="counter-lbl">Mins</span>
+              </div>
+              <div class="counter-box">
+                <span class="counter-val" id="cnt-secs">0</span>
+                <span class="counter-lbl">Secs</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tree-canvas-col">
+            <canvas id="heart-tree-canvas" width="420" height="440" aria-label="Blooming Heart Tree"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE BIRTHDAY CAKE SECTION -->
+      <section class="cake-section container" id="cake-section">
+        <div class="section-header reveal">
+          <span class="section-tag">Make A Birthday Wish</span>
+          <h2 class="section-title-en">Blow Out Your Candles 🎂</h2>
+          <p class="section-subtitle">Tap each candle — or blow them all out together</p>
+          <p class="section-subtitle-ar" dir="rtl">اطفي الشمع واتمني أمنية لسنتك الجديدة</p>
+        </div>
+
+        <div class="cake-stage reveal">
+          <div class="cake-container" id="cake-container">
+            <div class="candles-row" id="candles-row"></div>
+            <div class="cake-body">
+              <div class="cake-icing">
+                <div class="drip d1"></div>
+                <div class="drip d2"></div>
+                <div class="drip d3"></div>
+                <div class="drip d4"></div>
+                <div class="drip d5"></div>
+                <div class="drip d6"></div>
+              </div>
+              <div class="cake-layer top-layer">
+                <span class="cake-script">Nour 17</span>
+              </div>
+              <div class="cake-layer bottom-layer">
+                <div class="cake-dots">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="cake-plate"></div>
+            </div>
+          </div>
+
+          <div class="cake-controls">
+            <button id="blow-all-btn" class="pill-btn primary-btn">💨 Blow Out All Candles</button>
+            <button id="relight-btn" class="pill-btn secondary-btn hidden">✨ Relight Candles</button>
+          </div>
+          <p id="cake-message" class="cake-message" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- POLAROID & SCRATCH-TO-REVEAL MEMORIES GALLERY -->
+      <section class="memories-section container" id="memories-section">
+        <div class="section-header reveal">
+          <span class="section-tag">My Fav Pics Of Us</span>
+          <h2 class="section-title-en">Moments I Keep Forever 📸</h2>
+          <p class="section-subtitle">Scratch the golden cards with your finger or mouse — tap any photo to view full screen</p>
+          <p class="section-subtitle-ar" dir="rtl">امسحي الكروت الذهبية عشان تشوفي المفاجأة.. وكل صورة هنا ليها حكاية في قلبي</p>
+        </div>
+
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         DREAMY TWILIGHT TRANSITION (BLUSH PINK -> STARRY NIGHT)
+         ========================================================= -->
+    <div class="twilight-bridge" aria-hidden="true">
+      <div class="twilight-quote reveal">
+        <p class="twilight-en">And when the night falls… you are the star that lights my sky</p>
+        <p class="twilight-ar" dir="rtl">وحتى لما الليل ييجي.. إنتي نجمتي اللي بتنور سمايا</p>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PART 2 — STARRY NIGHT REALM
+         ========================================================= -->
+    <div class="night-realm" id="night-realm">
+      <canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+      <div class="moon-decor" aria-hidden="true">
+        <div class="moon-glow"></div>
+        <div class="moon-body"></div>
+      </div>
+
+      <!-- REASONS I LOVE YOU (3D FLIP CARDS) -->
+      <section class="reasons-section container" id="reasons-section">
+        <div class="section-header reveal">
+          <span class="section-tag night-tag">Written In The Stars</span>
+          <h2 class="section-title-en night-title">Reasons I Love You ✨</h2>
+          <p class="section-subtitle night-sub">Tap each card to reveal what's inside</p>
+          <p class="section-subtitle-ar night-sub-ar" dir="rtl">دوسي على أي كارت عشان تقرئي اللي جواه</p>
+        </div>
+
+        <div class="reasons-grid" id="reasons-grid"></div>
+      </section>
+
+      <!-- HEARTFELT BILINGUAL LOVE LETTER -->
+      <section class="letter-section container" id="letter-section">
+        <div class="letter-paper reveal">
+          <div class="letter-corner top-right">✦</div>
+          <div class="letter-corner bottom-left">✦</div>
+
+          <div class="letter-header">
+            <span class="section-tag night-tag">From My Heart To Yours</span>
+            <h2 class="letter-greeting-en" id="letter-greeting-en">To My Angel, Nour,</h2>
+            <p class="letter-greeting-ar" dir="rtl" id="letter-greeting-ar">إلى ملاكي ونور حياتي،</p>
+          </div>
+
+          <div class="letter-body-en" id="letter-body-en"></div>
+          <div class="letter-divider"><span>♥</span></div>
+          <div class="letter-body-ar" dir="rtl" id="letter-body-ar"></div>
+
+          <div class="letter-footer">
+            <p class="letter-sig-en" id="letter-sig-en">Forever yours, Mostafa ♥</p>
+            <p class="letter-sig-ar" dir="rtl" id="letter-sig-ar">بكل حب، مصطفى</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAKE A WISH / REPLY TO MOSTAFA -->
+      <section class="wish-section container" id="wish-section">
+        <div class="wish-card reveal">
+          <span class="section-tag night-tag">Starlight Wishes &amp; Replies</span>
+          <h2 class="section-title-en night-title">Send A Wish Or Reply To Mostafa 🏮</h2>
+          <p class="section-subtitle night-sub">Write a wish for 17 — or leave a note back for me</p>
+          <p class="section-subtitle-ar night-sub-ar" dir="rtl">اكتبي أمنية لسنتك الـ ١٧ أو رسالة لمصطفى وسيبيها تطير بين النجوم</p>
+
+          <form id="wish-form" class="wish-form">
+            <input
+              type="text"
+              id="wish-input"
+              class="wish-input"
+              placeholder="Write your wish or message here, Nour..."
+              maxlength="160"
+              required
+            />
+            <button type="submit" class="pill-btn star-btn">✨ Launch Into The Sky</button>
+          </form>
+          <p id="wish-status" class="wish-status" aria-live="polite"></p>
+
+          <div id="wish-sky" class="wish-sky" aria-live="polite"></div>
+
+          <div class="read-again-wrap">
+            <a href="#hero" class="pill-btn read-again-btn">↑ Read It Again</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="night-footer">
+        <p class="footer-en">
+          Crafted with endless love by <strong data-bind="hisNameEn">Mostafa</strong> for <strong data-bind="herNameEn">Nour</strong> &bull; Sweet <span data-bind="age">17</span> 💗🌙
+        </p>
+        <p class="footer-ar" dir="rtl">
+          صُنع بكل حب من <span data-bind="hisNameAr">مصطفى</span> لـ <span data-bind="herNameAr">نور</span>
+        </p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Photo & Video Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Memory Preview">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close">×</button>
+    <div class="lightbox-content">
+      <div id="lightbox-media" class="lightbox-media"></div>
+      <p id="lightbox-caption-en" class="lightbox-caption-en"></p>
+      <p id="lightbox-caption-ar" class="lightbox-caption-ar" dir="rtl"></p>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
