@@ -162,48 +162,9 @@
   }
 
   /* ----------------------------------------------------------
-     4. HYBRID 5-SONG PLAYER (LOCAL MP3/M4A FIRST -> YOUTUBE FALLBACK)
+     4. LOCAL 5-SONG AD-FREE AUDIO PLAYER (SMOOTH CROSSFADE)
      ---------------------------------------------------------- */
-  let ytPlayer = null;
-  let ytReady = false;
-  let pendingYTPlay = false;
   let musicController = null;
-
-  window.onYouTubeIframeAPIReady = function () {
-    const playlist = cfg.playlist || [];
-    const firstId = playlist[0] ? playlist[0].youtubeId : 'V9PVRfjEBTI';
-    const host = document.getElementById('yt-player-host');
-    if (!host || !window.YT) return;
-
-    ytPlayer = new window.YT.Player('yt-player-host', {
-      height: '1',
-      width: '1',
-      videoId: firstId,
-      playerVars: {
-        autoplay: 0,
-        controls: 0,
-        loop: 1,
-        playlist: firstId,
-        playsinline: 1,
-        rel: 0
-      },
-      events: {
-        onReady: () => {
-          ytReady = true;
-          if (pendingYTPlay && musicController) {
-            pendingYTPlay = false;
-            musicController.playYouTubeFallback();
-          }
-        },
-        onStateChange: (e) => {
-          if (e.data === window.YT.PlayerState.ENDED && musicController && musicController.isPlaying()) {
-            ytPlayer.seekTo(musicController.currentTrack().startSeconds || 0, true);
-            ytPlayer.playVideo();
-          }
-        }
-      }
-    });
-  };
 
   function initMusic() {
     const playerEl = document.getElementById('music-player');
@@ -217,13 +178,12 @@
 
     const playlist = Array.isArray(cfg.playlist) && cfg.playlist.length > 0
       ? cfg.playlist
-      : [{ sectionId: 'hero', title: 'Birds of a Feather', artist: 'Billie Eilish', youtubeId: 'V9PVRfjEBTI', startSeconds: 5 }];
+      : [{ sectionId: 'hero', title: 'Birds of a Feather', artist: 'Billie Eilish', src: 'music/birds-of-a-feather.m4a' }];
 
     let currentIndex = 0;
     let playing = false;
     let manualOverride = false;
     let loadedSrc = '';
-    let loadedYTId = playlist[0].youtubeId || '';
     let fadeTimer = null;
 
     function updateDisplay(idx) {
@@ -248,70 +208,36 @@
       }, 35);
     }
 
-    function stopYouTube() {
-      pendingYTPlay = false;
-      if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-        ytPlayer.pauseVideo();
-      }
-    }
-
-    function playYouTubeFallback() {
-      const track = playlist[currentIndex];
-      if (!track || !track.youtubeId) return;
-      if (!audio.paused) audio.pause();
-
-      if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
-        if (loadedYTId !== track.youtubeId) {
-          loadedYTId = track.youtubeId;
-          ytPlayer.loadVideoById({
-            videoId: track.youtubeId,
-            startSeconds: track.startSeconds || 0
-          });
-        } else {
-          ytPlayer.playVideo();
-        }
-        ytPlayer.setVolume(75);
-      } else {
-        pendingYTPlay = true;
-      }
-    }
-
     function playCurrent() {
       const track = playlist[currentIndex];
       updateDisplay(currentIndex);
       playing = true;
       playerEl.classList.add('playing');
 
-      if (track.src) {
-        stopYouTube();
+      const startTrack = () => {
         if (loadedSrc !== track.src) {
           loadedSrc = track.src;
           audio.src = track.src;
           audio.loop = true;
-          audio.onerror = () => {
-            if (playing) playYouTubeFallback();
-          };
-          audio.onloadedmetadata = () => {
-            if (track.startSeconds && audio.duration > track.startSeconds + 10) {
-              audio.currentTime = track.startSeconds;
-            }
-          };
+          audio.currentTime = 0;
         }
         audio.volume = 0;
-        audio.play()
-          .then(() => fadeVolume(0.75))
-          .catch(() => {
-            if (playing) playYouTubeFallback();
-          });
+        audio.play().then(() => fadeVolume(0.8)).catch(() => {});
+      };
+
+      if (!audio.paused && loadedSrc && loadedSrc !== track.src) {
+        fadeVolume(0, () => {
+          audio.pause();
+          startTrack();
+        });
       } else {
-        playYouTubeFallback();
+        startTrack();
       }
     }
 
     function pauseMusic() {
       playing = false;
       playerEl.classList.remove('playing');
-      stopYouTube();
       if (!audio.paused) {
         fadeVolume(0, () => audio.pause());
       }
@@ -361,7 +287,6 @@
     musicController = {
       playCurrent,
       pauseMusic,
-      playYouTubeFallback,
       isPlaying: () => playing,
       currentTrack: () => playlist[currentIndex]
     };

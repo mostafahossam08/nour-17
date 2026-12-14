@@ -25,48 +25,37 @@ const SITE_CONFIG = {
     { src: "media/photo-7.jpg", caption: "Always us ♥" }
   ],
 
-  // Per-section soundtrack:
-  // Plays local file in music/ if present, otherwise plays the full official YouTube track automatically!
+  // Per-section local soundtrack (100% ad-free local .m4a files, smooth crossfade!)
   playlist: [
     {
       sectionId: "hero",
       title: "Birds of a Feather",
       artist: "Billie Eilish",
-      src: "music/birds-of-a-feather.mp3",
-      youtubeId: "V9PVRfjEBTI",
-      startSeconds: 5
+      src: "music/birds-of-a-feather.m4a"
     },
     {
       sectionId: "tree-section",
       title: "Die With A Smile",
       artist: "Lady Gaga & Bruno Mars",
-      src: "music/die-with-a-smile.mp3",
-      youtubeId: "kPa7bsKwL-c",
-      startSeconds: 12
+      src: "music/die-with-a-smile.m4a"
     },
     {
       sectionId: "reasons-section",
       title: "Lovesong",
       artist: "Adele",
-      src: "music/lovesong.mp3",
-      youtubeId: "4m6Yc0XoQjI",
-      startSeconds: 8
+      src: "music/lovesong.m4a"
     },
     {
       sectionId: "letter-section",
       title: "Sailor Song",
       artist: "Gigi Perez",
-      src: "music/sailor-song.mp3",
-      youtubeId: "KZGWfHdfWQs",
-      startSeconds: 10
+      src: "music/sailor-song.m4a"
     },
     {
       sectionId: "wish-section",
       title: "Beanie",
       artist: "Chezile",
-      src: "music/beanie.mp3",
-      youtubeId: "tERTBPdVivc",
-      startSeconds: 4
+      src: "music/beanie.m4a"
     }
   ],
 
